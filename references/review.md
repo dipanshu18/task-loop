@@ -21,6 +21,7 @@ setting or by design, and the smallest fix with rough files and lines. Then stop
    in its own worktree.
 2. **Run it in the same pass**, without being asked: seed, use it on every surface, try to break it
    ([verify.md](verify.md)). Test races and permissions for real.
+   UI: run `sh <skill>/scripts/ui.sh <base>` and judge it against [design.md](design.md).
 3. Judge it against the quality bar in SKILL.md. Reproduce or trace each finding before reporting it.
 4. Draw how it works, with the confirmed problems in red: [diagram.md](diagram.md).
 

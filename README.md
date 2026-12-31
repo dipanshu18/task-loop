@@ -30,11 +30,28 @@ and an implementer who may not edit the tests.
 | "Add…", "change…", "fix…" | The full loop, ending in a PR once you agree |
 | A bug report or an error | The cause and a plan, with no edits until you say so |
 | "Review this PR" | A verdict from reading **and running** it, plus a diagram |
+| "Design…", "make it look better" | UI that fits the product, or a look of its own for a landing page |
+| "How should I…", "which is best" | Options compared in one table, with a recommendation |
 | "Visualise this PR" | Diagrams with a plain-English explanation of each step |
 | "CI is failing", "fix the conflicts" | The same PR, repaired |
 | "Run it on my phone" | The app installed and open, with a login |
 | "Make a release" | The repo's own release steps, confirmed on the right commit |
 | "Handoff" | A document the next person or agent can continue from |
+
+### Optional inputs
+
+Add any of these to a request, in plain words:
+
+| Say | Effect |
+|---|---|
+| `options 3` | Compare that many approaches or looks before building |
+| `bold` / `safe` | How far a new look may go |
+| `plan` | Stop after the plan |
+| `quick` | Smallest path: no delegates or diagram |
+| `ship` | Commit, push and open the PR without asking. Never merges |
+| a model name | Use that model |
+
+Example: `/task-loop redesign the pricing page, options 3, bold`
 
 ## Install
 
@@ -54,7 +71,8 @@ Start a new session. The skill loads by itself when a request matches, or call i
 **Needs** `git` and the [GitHub CLI](https://cli.github.com), signed in. Screenshots and recordings
 are added to PRs with `gh`'s `--attach` flag, so use a version that has it.
 
-**Optional:** a browser tool for live checks, `ffmpeg` for recordings, and
+**Optional:** Node, for the UI check (it downloads [Impeccable](https://impeccable.style)'s detector
+through `npx`), a browser tool for live checks, `ffmpeg` for recordings, and
 [Doop](https://doop.design) for diagrams on a canvas. Without a canvas, diagrams go in the reply or
 the PR as Mermaid.
 
@@ -66,6 +84,7 @@ It started as one person's way of working, so a few defaults are personal. The l
 |---|---|
 | Which models write tests, implement and review | `references/delegate.md` |
 | Which browser and devices are used for checks | `references/verify.md` |
+| Taste, motion values and banned patterns | `references/design.md`, `scripts/ui.sh` |
 | Diagram tool, colours and layout | `references/diagram.md`, `assets/diagram.html` |
 | The quality bar and the final report | `SKILL.md` |
 
@@ -78,11 +97,14 @@ before both. The one exception is PR media, which always goes up through `gh`.
 SKILL.md                 The workflow. The only file loaded when the skill starts.
 references/delegate.md   Splitting larger work between agents
 references/verify.md     Running the app, before/after media
+references/design.md     Taste, distinct looks, micro-interactions
+references/solve.md      Splitting work, comparing options, speed, getting unstuck
 references/diagram.md    Diagrams with explanations
 references/pr.md         Opening a PR and getting it green
 references/review.md     Investigating bugs, reviewing PRs
 assets/diagram.html      Canvas template for a diagram
 scripts/tests.sh         Detects edited, added or removed tests
+scripts/ui.sh            AI-looking and off-taste UI patterns, on changed lines only
 scripts/pr.sh            Conflicts, checks and open review threads in one call
 ```
 
@@ -93,6 +115,7 @@ The scripts also work on their own, from inside any repo:
 
 ```bash
 sh ~/task-loop/scripts/pr.sh 123        # status of PR 123
+sh ~/task-loop/scripts/ui.sh main       # design check of this branch
 sh ~/task-loop/scripts/tests.sh save    # remember the current tests
 sh ~/task-loop/scripts/tests.sh check   # did anyone touch them?
 ```
@@ -103,3 +126,12 @@ The skill tells the agent to ask before committing, pushing or opening a PR, unl
 said to ship. It never merges without being asked, treats production as read-only while
 investigating, and asks before writing raw SQL. These are instructions, not a sandbox: keep your
 agent's own permission settings on.
+
+## Credits
+
+Written from scratch for one person's habits, with ideas learned from
+[pstack](https://github.com/cursor/plugins/tree/main/pstack),
+[Matt Pocock's skills](https://github.com/mattpocock/skills),
+[Emil Kowalski's Agents with Taste](https://aiforui.dev/agents-with-taste),
+[Anthropic's frontend-design](https://github.com/anthropics/skills) and
+[Impeccable](https://github.com/pbakaus/impeccable), whose detector does the pattern checks.
