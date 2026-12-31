@@ -71,7 +71,7 @@ Start a new session. The skill loads by itself when a request matches, or call i
 **Needs** `git` and the [GitHub CLI](https://cli.github.com), signed in. Screenshots and recordings
 are added to PRs with `gh`'s `--attach` flag, so use a version that has it.
 
-**Optional:** Node, for the UI check (it downloads [Impeccable](https://impeccable.style)'s detector
+**Optional:** Node 22+ and Chrome, for the design checks (`ui.sh` downloads [Impeccable](https://impeccable.style)'s detector
 through `npx`), a browser tool for live checks, `ffmpeg` for recordings, and
 [Doop](https://doop.design) for diagrams on a canvas. Without a canvas, diagrams go in the reply or
 the PR as Mermaid.
@@ -84,7 +84,7 @@ It started as one person's way of working, so a few defaults are personal. The l
 |---|---|
 | Which models write tests, implement and review | `references/delegate.md` |
 | Which browser and devices are used for checks | `references/verify.md` |
-| Taste, motion values and banned patterns | `references/design.md`, `scripts/ui.sh` |
+| Taste, motion values and banned patterns | `references/design.md`, `references/craft.md`, `scripts/ui.sh` |
 | Diagram tool, colours and layout | `references/diagram.md`, `assets/diagram.html` |
 | The quality bar and the final report | `SKILL.md` |
 
@@ -97,13 +97,15 @@ before both. The one exception is PR media, which always goes up through `gh`.
 SKILL.md                 The workflow. The only file loaded when the skill starts.
 references/delegate.md   Splitting larger work between agents
 references/verify.md     Running the app, before/after media
-references/design.md     Taste, distinct looks, micro-interactions
+references/design.md     Design process: frame, learn from real work, build order, critique
+references/craft.md      Values: type, spacing maths, colour, icons, motion, awkward data
 references/solve.md      Splitting work, comparing options, speed, getting unstuck
 references/diagram.md    Diagrams with explanations
 references/pr.md         Opening a PR and getting it green
 references/review.md     Investigating bugs, reviewing PRs
 assets/diagram.html      Canvas template for a diagram
 scripts/tests.sh         Detects edited, added or removed tests
+scripts/look.mjs         Measures any page: type, spacing, colour, icons, motion, layout problems
 scripts/ui.sh            AI-looking and off-taste UI patterns, on changed lines only
 scripts/pr.sh            Conflicts, checks and open review threads in one call
 ```
@@ -116,6 +118,7 @@ The scripts also work on their own, from inside any repo:
 ```bash
 sh ~/task-loop/scripts/pr.sh 123        # status of PR 123
 sh ~/task-loop/scripts/ui.sh main       # design check of this branch
+node ~/task-loop/scripts/look.mjs https://example.com 390   # measure a page at phone width
 sh ~/task-loop/scripts/tests.sh save    # remember the current tests
 sh ~/task-loop/scripts/tests.sh check   # did anyone touch them?
 ```

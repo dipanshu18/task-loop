@@ -89,7 +89,7 @@ all by yourself. Larger: split it with [solve.md](references/solve.md), then
 5. **Verify live** on every surface touched (browser, iOS, Android), then try to break it:
    empty, long, duplicate and old data, wrong role, double click, reload, failed network.
    Check the neighbours. Capture "after".
-6. **Review the full diff** against the quality bar. UI: `sh <skill>/scripts/ui.sh`. Run full lint, types and tests.
+6. **Review the full diff** against the quality bar. UI: step 6 of [design.md](references/design.md). Run full lint, types and tests.
    Then, if the change has a flow, draw it: [diagram.md](references/diagram.md).
 7. **Ask once:** may I commit, push and open the PR? Say what changed, how it was verified,
    the diagram link and the title. Skip if they already said to ship, or the PR is already open.
