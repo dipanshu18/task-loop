@@ -10,8 +10,8 @@ Not "all the database, then all the UI". Clean-up that makes the change easy goe
 - List each slice in one line: what the user can do after it, and what it waits for.
 - Finish and check one before starting the next. Independent slices may run in parallel.
 - A rename across the codebase: add the new form, move callers in batches, delete the old one.
-- Keep the list and decisions in `$(git rev-parse --git-dir)/task-loop.md`. It is never committed
-  and survives a compacted or new thread. Update it when a slice ends.
+- `sh <skill>/scripts/notes.sh "…"` keeps the list and decisions; without text it prints them. Never
+  committed, and it survives a compacted or new thread. Add a line when a slice ends.
 
 ## Options
 
@@ -30,7 +30,8 @@ behaviour, cost, or look. If a ten-minute experiment settles it, run it instead 
 
 **A look:** three versions with different structure, not three colours, on the real page with real
 data (`?variant=a`, development only) or as three canvas frames. The user may mix them. Rebuild the
-winner properly and delete the rest.
+winner properly and delete the rest. Compare looks on: idea, clicks for the main task, what is seen
+first, phone, weakness.
 
 One mind can write all options. Use separate agents only if asked, or if a wrong choice is costly.
 

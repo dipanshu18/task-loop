@@ -7,8 +7,8 @@ Use the project's tokens where they exist. These fill the gaps.
 - **Choosing.** Working screens: the project's face, or the system font; one family, three weights at
   most. Showcase: choose from the subject (signage, manuals, packaging, period), then check it has
   the weights, figures and accents you need. Two families only if clearly different in role. Inter,
-  Geist, Space Grotesk, Poppins and Playfair need a reason. Self-host, preload one file, use a
-  fallback with matching metrics.
+  Geist, Space Grotesk, Poppins and Playfair need a reason. Self-host in apps (preload one file,
+  fallback with matching metrics); CDN font links are fine for standalone single-file prototypes.
 - **Scale.** Pick a ratio and stick to it: 1.2 for apps (12, 14, 17, 20, 24), 1.333 or more for
   showcases (16, 21, 28, 38, 50, 67). At most five sizes on a screen. Neighbours that look nearly the
   same should be the same.
@@ -52,8 +52,10 @@ Use the project's tokens where they exist. These fill the gaps.
 
 ## Motion
 
-Ask first if it should move. By keyboard, or 100 times a day: no. It needs a job: feedback, where
-something came from, or a state change.
+**Baseline, never skipped:** every control answers a hover and a press, focus is visible, menus and
+dialogs open and close with motion, a changed row or number shows that it changed. Anything beyond that
+needs a job: feedback, where something came from, or a state change. Actions started by keyboard are
+instant.
 
 | Moment | Do |
 |---|---|
@@ -63,7 +65,9 @@ something came from, or a state change.
 | Dialog, sheet, toast | 200–300ms; exit about 20% faster |
 | Moves on screen | `ease-in-out`; a spring only if a finger drives it |
 | Group appearing | 30–50ms apart, six at most, once |
+| Saved, lent, added | the row tints once and fades in 600ms, or its icon draws a tick |
 | Success, first use | the one place for delight; a haptic on mobile |
+| Showcase signature | the subject's own movement (a tool lifts off its hook, a page turns), once per visit or on touch |
 
 Enter and exit with `cubic-bezier(0.23, 1, 0.32, 1)`. Only `transform` and `opacity`. Never
 `transition: all`, `ease-in`, `scale(0)`. It must be interruptible and honour reduced motion.

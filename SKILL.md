@@ -40,7 +40,7 @@ Everything is optional and in plain words; nothing set means the default.
 | `bold` / `safe` | How far a new look may go. Working screens default to safe, showcases to bold |
 | `plan` | Stop after the plan |
 | `quick` | Smallest path: no delegates or diagram. Tests and live check stay |
-| `ship` | Commit, push and open the PR without asking. Never merges |
+| `ship` | Commit, push and open the PR without asking. Never merges. No remote: commit on the branch |
 | a model, link, screenshot, file | Use that model; treat the rest as the reference |
 
 If something needed is missing, ask in one round: numbered, each with your recommended answer, so
@@ -72,7 +72,7 @@ Never save by skipping live verification, reading the full diff, or the test sna
 
 **Size it.** No behaviour change: edit, look, ship. Small (about one function): test first,
 all by yourself. Larger: split it with [solve.md](references/solve.md), then
-[delegate.md](references/delegate.md). Visible UI: [design.md](references/design.md) before the first edit.
+[delegate.md](references/delegate.md), or do the slices yourself in order if told not to use agents. Visible UI: [design.md](references/design.md) before the first edit.
 
 1. **Understand.** Read the repo's docs for the area. Trace where the data comes from and who
    else reads it, and find the nearest feature to copy. Check the effect on outside systems
@@ -80,9 +80,9 @@ all by yourself. Larger: split it with [solve.md](references/solve.md), then
    present a plan, include rough files and lines. A redesign needs an approved mockup first.
 2. **Isolate.** Use the session's own worktree, or
    `git fetch origin && git worktree add --no-track -b <fix|feature>/<slug> ../<repo>-worktrees/<slug> origin/<base>`.
-   Copy env files, install with the frozen lockfile. An open PR's work goes on its branch; a
+   No remote: branch from the local base. Copy env files, install with the frozen lockfile. An open PR's work goes on its branch; a
    merged one needs a new branch.
-3. **Capture "before"** ahead of the first edit: screenshots, a recording for interactions,
+3. **Capture "before"** ahead of the first edit, if there is one: screenshots, a recording for interactions,
    or real output if there is no screen. [verify.md](references/verify.md)
 4. **Test first.** Write failing tests and confirm they fail for the right reason. Then make
    them pass without editing them. A wrong test goes back to its author with evidence.

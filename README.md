@@ -104,6 +104,7 @@ references/diagram.md    Diagrams with explanations
 references/pr.md         Opening a PR and getting it green
 references/review.md     Investigating bugs, reviewing PRs
 assets/diagram.html      Canvas template for a diagram
+scripts/notes.sh         Notes that survive a new thread, and a log of looks already used
 scripts/tests.sh         Detects edited, added or removed tests
 scripts/look.mjs         Measures any page: type, spacing, colour, icons, motion, layout problems
 scripts/ui.sh            AI-looking and off-taste UI patterns, on changed lines only

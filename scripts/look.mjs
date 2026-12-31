@@ -1,15 +1,23 @@
 #!/usr/bin/env node
 // Measures a rendered page: type, spacing, colour, icons, motion, and layout problems.
-// Usage: node look.mjs <url> [width=1280] [screenshot.png]
+// Usage: node look.mjs [--full] [--click selector] <url> [width=1280] [screenshot.png]
 // Logged-in page: start Chrome with --remote-debugging-port=N, open it, then CDP=N node look.mjs <url>
 import { spawn } from "node:child_process";
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-const [url, w = "1280", shot] = process.argv.slice(2);
+let full = false;
+const clicks = [], pos = [];
+const rawArgs = process.argv.slice(2);
+for (let i = 0; i < rawArgs.length; i++) {
+	if (rawArgs[i] === "--full") full = true;
+	else if (rawArgs[i] === "--click" && rawArgs[i + 1]) clicks.push(rawArgs[++i]);
+	else pos.push(rawArgs[i]);
+}
+const [url, w = "1280", shot] = pos;
 if (!url || typeof WebSocket === "undefined") {
-	console.log(url ? "needs Node 22 or newer" : "usage: look.mjs <url> [width] [screenshot.png]");
+	console.log(url ? "needs Node 22 or newer" : "usage: look.mjs [--full] [--click selector] <url> [width] [screenshot.png]");
 	process.exit(2);
 }
 const width = Number(w);
@@ -37,7 +45,11 @@ function measure(phone) {
 		if (r.width < 2 || r.height < 2) continue;
 		const s = getComputedStyle(e);
 		if (e.tagName === "svg") {
-			if (r.width <= 48) add(icons, `${Math.round(r.width)}px stroke ${px(s.strokeWidth)}`);
+			if (r.width <= 48) {
+				const shape = e.querySelector("path,circle,rect,line,polyline,polygon");
+				const sw = px(s.strokeWidth) || (shape ? px(getComputedStyle(shape).strokeWidth) : 0);
+				add(icons, `${Math.round(r.width)}px stroke ${sw}`);
+			}
 			continue;
 		}
 		if (e.closest("svg")) continue;
@@ -69,7 +81,7 @@ function measure(phone) {
 			// A hit area may be extended with a pseudo-element or a wrapping label.
 			const grown = ["::before", "::after"].some((q) => { const a = getComputedStyle(e, q); return a.content !== "none" && a.position === "absolute"; });
 			if ((r.height < min - 0.5 || r.width < min - 0.5) && !grown && !e.closest("label")) flag(`target under ${min}px`, e, ` ${Math.round(r.width)}x${Math.round(r.height)}`);
-			if (!(e.innerText || e.getAttribute("aria-label") || e.title || e.labels?.length || e.getAttribute("aria-labelledby") || e.placeholder || e.querySelector("[aria-label],img[alt]"))) flag("control without a name", e);
+			if (!(e.textContent.trim() || e.getAttribute("aria-label") || e.title || e.labels?.length || e.getAttribute("aria-labelledby") || e.placeholder || e.querySelector("[aria-label],img[alt]"))) flag("control without a name", e);
 		}
 		const kids = [...e.children].filter((k) => seen(k) && !/absolute|fixed/.test(getComputedStyle(k).position) && k.getBoundingClientRect().height > 2);
 		if (kids.length > 1 && s.display !== "inline") {
@@ -85,6 +97,23 @@ function measure(phone) {
 			}
 		}
 	}
+	// Feedback is written in rules, not in the resting style, so read the stylesheets.
+	const rules = { hover: 0, press: 0, enter: 0 };
+	const walk = (list) => {
+		for (const r of list) {
+			const t = r.selectorText || "";
+			if (t.includes(":hover")) rules.hover++;
+			if (t.includes(":active")) rules.press++;
+			if (/@starting-style|starting-style|ending-style|data-(open|closed|state)/.test(t) || r.constructor.name === "CSSStartingStyleRule" || r.constructor.name === "CSSKeyframesRule") rules.enter++;
+			if (r.cssRules) walk(r.cssRules);
+		}
+	};
+	let hidden = 0;
+	for (const sheet of document.styleSheets) { try { walk(sheet.cssRules); } catch { hidden++; } }
+	if (!hidden && document.querySelector("button,a[href]")) {
+		if (!rules.hover) problems.set("no hover feedback in any stylesheet", [""]);
+		if (!rules.press) problems.set("no press feedback in any stylesheet", [""]);
+	}
 	const total = [...space.values()].reduce((a, b) => a + b, 0);
 	const off = [...space].filter(([v]) => v % 4 && v !== 2 && v !== 6);
 	const fmt = (m, n) => top(m, n).map(([k, c]) => `${k} (${c})`).join(", ") || "none";
@@ -96,6 +125,7 @@ function measure(phone) {
 		`off the 4px grid: ${total ? Math.round((off.reduce((a, [, c]) => a + c, 0) / total) * 100) : 0}%${off.length ? ` ${top(new Map(off), 8).map(([k]) => k).join(", ")}` : ""}`,
 		`radius: ${fmt(radius, 6)}`, `text colours: ${fmt(ink, 6)}`, `grounds (by area): ${fmt(ground, 6)}`,
 		`shadows: ${shadow.size}`, `icons: ${fmt(icons, 6)}`, `motion: ${fmt(motion, 6)}`,
+		`feedback rules: hover ${rules.hover}, press ${rules.press}, enter or exit ${rules.enter}${hidden ? ` (${hidden} stylesheets unreadable)` : ""}`,
 		problems.size ? `problems:\n${[...problems].map(([k, v]) => `  ${k} (${v.length}): ${[...new Set(v)].slice(0, 5).join(" | ")}`).join("\n")}` : "problems: none",
 	].join("\n");
 }
@@ -140,10 +170,15 @@ try {
 		for (let i = 0; i < 60; i++) { await sleep(250); if ((await send("Runtime.evaluate", { expression: ready })).result.value) break; }
 		await sleep(1200);
 	}
+	for (const sel of clicks) {
+		const clicked = await send("Runtime.evaluate", { expression: `(() => { const el = document.querySelector(${JSON.stringify(sel)}); if (!el) return false; el.click(); return true; })()`, returnByValue: true });
+		if (!clicked.result.value) throw new Error(`--click selector not found: ${sel}`);
+		await sleep(300);
+	}
 	const out = await send("Runtime.evaluate", { expression: `(${measure})(${width < 600})`, returnByValue: true });
 	if (out.exceptionDetails) throw new Error(out.exceptionDetails.exception?.description);
 	console.log(`${url} at ${width}px\n${out.result.value}`);
-	if (shot) { writeFileSync(shot, Buffer.from((await send("Page.captureScreenshot", { format: shot.endsWith("png") ? "png" : "jpeg" })).data, "base64")); console.log(`screenshot: ${shot}`); }
+	if (shot) { writeFileSync(shot, Buffer.from((await send("Page.captureScreenshot", { format: shot.endsWith("png") ? "png" : "jpeg", captureBeyondViewport: full })).data, "base64")); console.log(`screenshot: ${shot}`); }
 	if (!own) await send("Emulation.clearDeviceMetricsOverride");
 	ws.close();
 	await stop();

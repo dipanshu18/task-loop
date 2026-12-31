@@ -10,16 +10,20 @@ choose the kind:
 
 - **Working screen** (app, dashboard, settings, mobile): familiar beats original. Match the screens
   beside it. Spend the effort on order, density, states and speed. One signature detail is enough.
+  Count the clicks of the main task and remove one. Used all day: `/` to search, arrows and Enter in
+  lists, Esc back. No idle half of a screen: open on the most urgent item.
 - **Showcase** (landing page, portfolio): must not be mistaken for another site. One bold idea taken
   from the subject's real world; everything else quiet.
 
 ## 2. Learn from real work, do not copy it
 
-Skip for a small change. Otherwise look at three: one that does exactly this well, one from another
-field with the same problem, one the user likes or named. Search a gallery if a tool offers one.
+Skip for a small change. Otherwise look at two or three: a link the user gave, one that does exactly
+this well, one from another field with the same problem. To find them: a gallery tool if there is one
+(Doop's `search_inspiration`), web search, or galleries such as onepagelove.com and land-book.com.
 
 `node <skill>/scripts/look.mjs <url> [width] [shot.png]` prints a page's real type, spacing, colour,
-icons and motion. Memory says where to look, never what is there.
+icons and motion. **Open the screenshot too:** numbers do not show an idea. Memory says where to look,
+never what is there.
 
 - Write one line each: **what works, why it works there, does that reason hold here?** Take the
   reason. If it does not hold, leave it.
@@ -31,13 +35,16 @@ icons and motion. Memory says where to look, never what is there.
 
 Five lines: hierarchy (first, second, third thing seen); type; spacing rhythm; colour; the signature
 detail. For a showcase, ask "would another client get this plan?" and change every line where the
-answer is yes. Differ from the user's last design on three of: layout, typeface, light or dark,
-colour, shape, density, imagery.
+answer is yes. Then run `sh <skill>/scripts/notes.sh look`, which lists earlier looks, and differ from
+the last three on **all** of colour family, typeface class and layout idea. Record yours at the end.
 
-Avoid as defaults: cream with serif and terracotta; near-black with one neon; purple gradients; hero,
-three cards, footer; a small label above each heading; identical rounded cards.
+Avoid as defaults: cream with serif and terracotta; near-black with one neon; purple gradients;
+bright yellow and navy with huge condensed capitals; hero, three cards, footer; a small label above
+each heading; identical rounded cards; repeating the same accent hue or side-rail spec table across
+showcases. Escaping one of these by jumping to another is still a default.
 
-No direction given on a new look? Show options ([solve.md](solve.md)).
+No direction given on a new look? Show options ([solve.md](solve.md)): on real data if the change has
+any, so the data slice comes first; else as static frames.
 
 ## 4. Build in this order
 
@@ -47,7 +54,7 @@ Values are in [craft.md](craft.md); read it now.
 2. Layout and spacing in grey. If the order is not clear when you squint, fix it here.
 3. Type, then colour, then icons.
 4. Every state: hover, focus, pressed, disabled, loading, empty, error, one item, hundreds.
-5. Motion last, and only what earns it.
+5. Motion last: the baseline in craft.md always, then one signature moment on a showcase.
 
 ## 5. The user's taste
 
@@ -59,10 +66,13 @@ Values are in [craft.md](craft.md); read it now.
 
 ## 6. Critique like a stranger
 
-1. `sh <skill>/scripts/ui.sh [base]` for AI-looking patterns on changed lines.
-2. `look.mjs` on your own page at 1280 and 390: fix every line under `problems`.
+1. `sh <skill>/scripts/ui.sh [base | file... | url]` for AI-looking and off-taste patterns (pass files
+   directly for standalone prototypes, or a URL for a running page).
+2. `look.mjs` on your own page at 1280 and 390 (`--full` for the whole page, `--click "<selector>"`
+   for opened menus, tabs or dialogs): fix every line under `problems`.
 3. Feed it the breakers in craft.md.
-4. Look at one screenshot per width. Name the weakest thing and fix it. Remove one thing. Cover the
+4. Look at one screenshot per width (and check labels inside SVGs or charts by eye at 390px, since
+   `look.mjs` skips SVG internals). Name the weakest thing and fix it. Remove one thing. Cover the
    logo: could this be any product?
 
 When the user corrects a look and a fresh agent would repeat the mistake, offer to add one line with
