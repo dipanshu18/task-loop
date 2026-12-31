@@ -1,0 +1,17 @@
+<!doctype html><html><head><style>*{margin:0;box-sizing:border-box}li{padding-left:8px;margin-bottom:18px}</style></head>
+<body style="background:var(--color-ground);color:var(--color-ink);font-family:var(--font-display);font-size:18px;line-height:1.5;padding:64px">
+<h1 style="font-size:44px;line-height:1.15">TITLE: what it does, as a sentence</h1>
+<p style="color:var(--color-muted);font-size:20px;margin:10px 0 40px">PR or task. What green and red mean here.</p>
+<div style="display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:48px;align-items:start">
+<pre class="mermaid" style="background:var(--color-surface);border-radius:20px;padding:32px;text-align:center">
+flowchart TD
+  A["1 · Start"] --> B{{"2 · Question?"}}
+  B -->|Yes| C["3 · Result"]:::good
+  B -->|No| D["4 · Goes wrong"]:::bad
+</pre>
+<ol style="padding-left:24px">
+<li><b>Short name.</b> What happens here, in plain words.</li>
+<li style="color:var(--color-danger)"><b>The problem.</b> A short story with an example.<br><b>Fix:</b> one line.<br><span style="font-size:15px">file.ts:12</span></li>
+</ol></div>
+<script>(()=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js';s.onload=()=>{mermaid.initialize({startOnLoad:false,theme:'neutral',fontFamily:'Poppins, sans-serif',themeVariables:{fontSize:'18px'},flowchart:{wrappingWidth:260,nodeSpacing:40,rankSpacing:44},sequence:{actorFontSize:18,messageFontSize:17,noteFontSize:16,mirrorActors:false},themeCSS:'.node rect,.node polygon,rect.actor{fill:var(--color-surface);stroke:var(--color-line)}.good rect,.good polygon{fill:var(--color-good-soft);stroke:var(--color-good)}.bad rect,.bad polygon,rect.note{fill:var(--color-danger-soft);stroke:var(--color-danger)}.noteText,.noteText>tspan{fill:var(--color-danger)}.edgeLabel,.edgeLabel p,.labelBkg{background:var(--color-surface)}'});const draw=()=>document.querySelector('.mermaid:not([data-processed])')&&mermaid.run();new MutationObserver(draw).observe(document,{subtree:true,childList:true,attributes:true});draw()};document.head.append(s)})()</script>
+</body></html>
